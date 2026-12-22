@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #c4a882;
+}
+
+#view {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#health {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 2;
+  width: min(340px, 78vw);
+  transform: translateX(-50%);
+  padding: 8px 10px 10px;
+  border: 2px solid #5a3a22;
+  border-radius: 12px;
+  background: rgba(42, 28, 18, 0.82);
+  color: #f4e2c4;
+  font: 700 13px/1.2 "Trebuchet MS", sans-serif;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+#health[hidden] {
+  display: none;
+}
+
+#health span {
+  display: block;
+  margin-bottom: 6px;
+}
+
+#health-fill {
+  display: block;
+  height: 16px;
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #7dcc4a, #d4f07a);
+  transform-origin: left center;
+}
+
+#enemy-hp {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 92px;
+  pointer-events: none;
+  color: #f7ead2;
+  font: 700 10px/1 "Trebuchet MS", sans-serif;
+  text-align: center;
+  text-shadow: 0 1px 2px #1a1008;
+}
+
+#enemy-hp[hidden],
+#battle[hidden],
+#backpack-panel[hidden] {
+  display: none;
+}
+
+#enemy-hp span {
+  display: block;
+  margin-bottom: 3px;
+}
+
+#enemy-hp-fill {
+  display: block;
+  height: 8px;
+  border: 1px solid #3a2414;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #d4547a, #f0a0b4);
+  transform-origin: left center;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+#battle {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 4;
+  width: min(520px, 94vw);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+#battle-note {
+  min-height: 1.2em;
+  margin: 0 0 10px;
+  color: #f7ead2;
+  font: 700 15px/1.2 "Trebuchet MS", sans-serif;
+  text-shadow: 0 1px 3px #1a1008;
+}
+
+#battle-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+#battle-actions button {
+  width: 108px;
+  padding: 8px 6px 10px;
+  border: 2px solid #6a4528;
+  border-radius: 16px;
+  background: rgba(42, 28, 18, 0.88);
+  color: #f4e2c4;
+  font: 700 13px/1 "Trebuchet MS", sans-serif;
+  cursor: pointer;
+}
+
+#battle-actions button:hover {
+  transform: translateY(-2px);
+}
+
+#battle-actions img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 6px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #f3e2c4;
+}
+
+#backpack-panel {
+  margin: 0 auto 10px;
+  width: min(320px, 90vw);
+  padding: 10px 12px;
+  border: 2px solid #6a4528;
+  border-radius: 12px;
+  background: rgba(42, 28, 18, 0.9);
+  color: #f4e2c4;
+  font: 600 13px/1.35 "Trebuchet MS", sans-serif;
+}
+
+#backpack-panel p {
+  margin: 6px 0 0;
+}

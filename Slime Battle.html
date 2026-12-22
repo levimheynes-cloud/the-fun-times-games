@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slime Battle</title>
+  <link rel="stylesheet" href="slime-battle/styles.css?v=9">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="health" hidden>
+    <span>Slime</span>
+    <i id="health-fill"></i>
+  </div>
+  <div id="enemy-hp" hidden>
+    <span>Wild Slime</span>
+    <i id="enemy-hp-fill"></i>
+  </div>
+  <div id="battle" hidden>
+    <p id="battle-note"></p>
+    <div id="backpack-panel" hidden>
+      <strong>Backpack</strong>
+      <p>A wooden sword is already in your hand. The rest of the pack is empty.</p>
+    </div>
+    <div id="battle-actions">
+      <button id="btn-attack" type="button">
+        <img src="slime-battle/icons/attack.jpg" alt="">
+        <span>Attack</span>
+      </button>
+      <button id="btn-befriend" type="button">
+        <img src="slime-battle/icons/befriend.jpg" alt="">
+        <span>Befriend</span>
+      </button>
+      <button id="btn-backpack" type="button">
+        <img src="slime-battle/icons/backpack.jpg" alt="">
+        <span>Backpack</span>
+      </button>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <script src="slime-battle/forest.js?v=5"></script>
+  <script src="slime-battle/slime.js?v=8"></script>
+  <script src="slime-battle/bubble.js?v=7"></script>
+  <script src="slime-battle/player.js?v=9"></script>
+  <script src="slime-battle/sound.js?v=2"></script>
+  <script src="slime-battle/cutscene.js?v=19"></script>
+  <script src="slime-battle/encounter.js?v=4"></script>
+  <script src="slime-battle/game.js?v=29"></script>
+</body>
+</html>

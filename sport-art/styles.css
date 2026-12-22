@@ -1,0 +1,694 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+.backdrop,
+.scene-image {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+#court-image {
+  object-fit: fill;
+  background: #1a120c;
+}
+
+#court.is-tennis {
+  background: #1b3322;
+}
+
+#court.is-tennis .court-caption {
+  top: 18px;
+  bottom: auto;
+  transform: translate(-50%, 0);
+}
+
+#court.is-tennis.is-match .court-caption {
+  top: auto;
+  bottom: 118px;
+  transform: translate(-50%, 0);
+}
+
+#shot.is-tennis .shot-result {
+  top: 72%;
+  z-index: 7;
+}
+
+.tennis-player .player-shadow,
+.tennis-opp-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 62%;
+  height: 16%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  transform: translateX(-50%);
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.tennis-player.is-idle img {
+  animation: tennis-idle 1.6s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+.tennis-player.is-splitting img {
+  animation: tennis-split 0.32s ease-out;
+  transform-origin: 50% 80%;
+}
+
+.tennis-player.is-hitting img {
+  animation: tennis-hit 0.42s ease-out;
+  transform-origin: 50% 70%;
+}
+
+.tennis-player.is-jumping img {
+  animation: tennis-jump 0.46s ease-out forwards;
+  transform-origin: 50% 80%;
+}
+
+.tennis-player.is-jumping .player-shadow {
+  animation: tennis-jump-shadow 0.46s ease-out;
+}
+
+.tennis-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tennis-opp-pov {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.tennis-opp-pov img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.35));
+}
+
+.tennis-opp-pov.is-idle img {
+  animation: tennis-idle 1.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.tennis-opp-pov.is-hitting img {
+  animation: tennis-hit 0.4s ease-out;
+  transform-origin: 50% 100%;
+}
+
+.tennis-opp-shadow {
+  bottom: 0;
+  width: 54%;
+  height: 8%;
+}
+
+.tennis-racket {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tennis-racket.is-idle {
+  animation: tennis-racket-idle 1.8s ease-in-out infinite;
+}
+
+.tennis-racket.is-swinging {
+  animation: none;
+}
+
+.tennis-racket.is-trophy {
+  animation: tennis-trophy 1.4s ease-in-out infinite;
+}
+
+.tennis-racket.is-smash.is-trophy {
+  animation: tennis-trophy-smash 1.4s ease-in-out infinite;
+}
+
+.tennis-racket.is-smash.is-swinging {
+  animation: none;
+}
+
+#shot.is-jumping .camera,
+#shot.is-jumping .tennis-stage,
+#shot.is-jumping .tennis-racket {
+  animation: tennis-jump-cam 0.46s ease-out;
+}
+
+@keyframes tennis-idle {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-2.4%) scale(1.015, 0.985); }
+}
+
+@keyframes tennis-split {
+  0% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-7%) scale(1.03, 0.96); }
+  70% { transform: translateY(1%) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes tennis-hit {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(-8deg) scale(1.03); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes tennis-racket-idle {
+  0%, 100% { transform: translateY(var(--pov-shift, 0px)); }
+  50% { transform: translateY(calc(var(--pov-shift, 0px) + 1.2%)); }
+}
+
+@keyframes tennis-trophy {
+  0%, 100% { transform: translateY(var(--pov-shift, 0px)); }
+  50% { transform: translateY(calc(var(--pov-shift, 0px) - 1.4%)); }
+}
+
+@keyframes tennis-trophy-smash {
+  0%, 100% { transform: translateY(var(--smash-shift, 0px)); }
+  50% { transform: translateY(calc(var(--smash-shift, 0px) - 1.4%)); }
+}
+
+@keyframes tennis-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  40% { transform: translateY(-18%) scale(1.04, 0.96); }
+  100% { transform: translateY(-10%) scale(1.02, 0.98); }
+}
+
+@keyframes tennis-jump-shadow {
+  0% { transform: translateX(-50%) scale(1); opacity: 1; }
+  100% { transform: translateX(-50%) scale(0.72); opacity: 0.45; }
+}
+
+@keyframes tennis-jump-cam {
+  0% { transform: translateY(7%) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.start {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.play svg { display: block; margin-left: 6px; }
+
+.play:hover,
+.play:focus-visible,
+.choice:hover,
+.choice:focus-visible {
+  transform: scale(1.18);
+  background: #fff;
+  color: #000;
+  outline: none;
+  box-shadow: 0 0 18px 4px rgba(255, 255, 255, 0.85), 0 0 48px 12px rgba(255, 255, 255, 0.45);
+}
+
+.brush {
+  position: absolute;
+  left: 58px;
+  top: -64px;
+  width: 132px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  animation: float 1.6s ease-in-out infinite;
+}
+
+.play:hover + .brush,
+.play:focus-visible + .brush { opacity: 1; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(-35deg); }
+  50% { transform: translate(-4px, -10px) rotate(-31deg); }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 32px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.sport {
+  position: relative;
+  flex: none;
+  width: min(28vw, 340px);
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.sport img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 180ms ease;
+}
+
+.sport span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 12px;
+  background: rgba(0, 0, 0, 0.6);
+  font: 700 clamp(20px, 2.4vw, 32px)/1.1 "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.sport:hover,
+.sport:focus-visible {
+  transform: scale(1.08);
+  border-color: #fff;
+  outline: none;
+  box-shadow: 0 0 18px 4px rgba(255, 255, 255, 0.85), 0 0 48px 12px rgba(255, 255, 255, 0.45);
+}
+
+.sport:hover img,
+.sport:focus-visible img { filter: brightness(1.15); }
+
+.sport:hover span,
+.sport:focus-visible span {
+  background: #fff;
+  color: #000;
+}
+
+.ask {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.ask-box {
+  width: min(100%, 440px);
+  padding: 32px 28px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.85);
+  text-align: center;
+}
+
+.ask-box h2 {
+  margin: 0 0 28px;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.choice {
+  min-width: 120px;
+  height: 52px;
+  padding: 0 24px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font: 700 20px/1 "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.choice:hover,
+.choice:focus-visible { transform: scale(1.1); }
+
+.scene {
+  position: fixed;
+  inset: 0;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: min(90vw, 760px);
+  padding: 16px 24px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: 700 clamp(18px, 2.4vw, 28px)/1.3 "Avenir Next", "Segoe UI", sans-serif;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.caption.is-shown { opacity: 1; }
+.shot-result { z-index: 3; }
+
+.court-caption {
+  top: auto;
+  bottom: 96px;
+  transform: translate(-50%, 0);
+}
+.shot-result { top: 34%; }
+
+.markers {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.spin-arrow {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+}
+
+.spin-arrow.is-green { color: #3dff7a; }
+.spin-arrow.is-red { color: #ff3b3b; }
+
+.player .spin-arrow {
+  left: 50%;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  transform: translate(-50%, -115%);
+}
+
+.spin-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: spin 1.15s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.runner {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.runner img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(8px 14px 8px rgba(0, 0, 0, 0.35));
+}
+
+.runner.is-running img { animation: stride 0.22s ease-in-out infinite; }
+
+.player {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: land 0.5s ease-out;
+}
+
+.player-turn {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 42%;
+}
+
+.player img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(4px 10px 6px rgba(0, 0, 0, 0.4));
+}
+
+.player.is-running img {
+  animation: stride 0.22s ease-in-out infinite;
+  filter: drop-shadow(2px 14px 5px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes land {
+  from { transform: translate(-50%, -68%) scale(0.55); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.pov-swap { opacity: 0; transition: opacity 180ms ease; }
+.pov-swap.is-on { opacity: 1; }
+
+@keyframes stride {
+  0%, 100% { transform: translateY(0) rotate(-7deg) scale(1, 1); }
+  25% { transform: translateY(-8%) rotate(0deg) scale(1.05, 0.94); }
+  50% { transform: translateY(0) rotate(7deg) scale(1, 1); }
+  75% { transform: translateY(-8%) rotate(0deg) scale(1.05, 0.94); }
+}
+
+.actions {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  transform: translateX(-50%);
+}
+
+.action {
+  appearance: none;
+  min-width: 132px;
+  height: 54px;
+  padding: 0 22px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font: 700 20px/1 "Avenir Next", "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.action:disabled {
+  opacity: 0.38;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #b9b9b9;
+  cursor: default;
+}
+
+.action-slot { position: relative; }
+
+#tennis-actions .action-slot.is-next .action-pointer { display: block; }
+
+.action-slot.is-next .action {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 18px 4px rgba(255, 255, 255, 0.85), 0 0 48px 12px rgba(255, 255, 255, 0.45);
+}
+
+.action-pointer {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  display: none;
+  width: 34px;
+  height: 34px;
+  color: #3dff7a;
+  filter: drop-shadow(0 0 8px rgba(61, 255, 122, 0.9));
+  transform: translateX(-50%);
+  animation: nudge 0.7s ease-in-out infinite;
+}
+
+.action-slot.is-next .action-pointer { display: block; }
+
+@keyframes nudge {
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+.camera {
+  position: fixed;
+  inset: 0;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.pass-cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pass-cast img {
+  position: absolute;
+  height: auto;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 12px 8px rgba(0, 0, 0, 0.45));
+}
+
+.blocker {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 8px rgba(0, 0, 0, 0.4));
+}
+
+.blocker svg { display: block; width: 100%; height: 100%; }
+
+.scoreboard {
+  position: fixed;
+  z-index: 4;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font: 700 18px/1 "Avenir Next", "Segoe UI", sans-serif;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.scoreboard strong {
+  margin-left: 6px;
+  font-size: 28px;
+}
+
+.score-you strong { color: #7cffb2; }
+.score-opp strong { color: #ff8d8d; }
+
+.scoreboard.is-flash { animation: score-pop 0.35s ease; }
+
+@keyframes score-pop {
+  50% { transform: translateX(-50%) scale(1.08); }
+}
+
+.actions.is-live .action-slot[data-action="shoot"] .action:not(:disabled) {
+  border-color: #ff3b3b;
+  color: #ffb4b4;
+}
+
+.actions.is-live .action-slot[data-action="dribble"] .action:not(:disabled) {
+  border-color: #ffd23d;
+  color: #ffe28a;
+}
+
+.actions.is-live .action-slot[data-action="pass"] .action:not(:disabled) {
+  border-color: #3dff7a;
+  color: #b6ffd0;
+}
+
+.actions.is-live .action-slot[data-action="pass"] .action:disabled {
+  opacity: 0.45;
+  border-color: rgba(61, 255, 122, 0.45);
+  color: rgba(61, 255, 122, 0.75);
+}
+
+.hands {
+  position: fixed;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.shot-canvas {
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  cursor: crosshair;
+  pointer-events: none;
+}
+
+.shot-canvas.is-live { pointer-events: auto; }
+
+.fade {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.fade.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 760px) {
+  .menu {
+    flex-direction: column;
+    justify-content: safe center;
+    gap: 20px;
+  }
+
+  .sport {
+    width: min(80vw, 340px);
+    height: calc((100vh - 104px) / 3);
+    height: calc((100dvh - 104px) / 3);
+    min-height: 120px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play, .choice, .sport, .sport img, .sport span, .caption, .fade { transition: none; }
+  .brush { animation: none; transform: rotate(-35deg); }
+  .spin-arrow svg, .action-pointer, .runner.is-running img, .player, .player.is-running img, .scoreboard.is-flash, .pov-swap, .tennis-player.is-idle img, .tennis-player.is-splitting img, .tennis-player.is-hitting img, .tennis-player.is-jumping img, .tennis-player.is-jumping .player-shadow, .tennis-opp-pov.is-idle img, .tennis-opp-pov.is-hitting img, .tennis-racket.is-idle, .tennis-racket.is-trophy, .tennis-racket.is-smash.is-trophy, #shot.is-jumping .camera, #shot.is-jumping .tennis-stage, #shot.is-jumping .tennis-racket { animation: none; transition: none; }
+}
