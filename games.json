@@ -23,5 +23,15 @@
     "title": "Book Batches",
     "path": "Book%20Batches/Book%20Batches.html",
     "number": "05"
+  },
+  {
+    "title": "Sport Art",
+    "path": "Sport%20Art.html",
+    "number": "06"
+  },
+  {
+    "title": "Slime Battle",
+    "path": "Slime%20Battle.html",
+    "number": "07"
   }
 ]

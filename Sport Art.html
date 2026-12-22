@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sport Art</title>
+  <link rel="stylesheet" href="sport-art/styles.css?v=33">
+</head>
+<body>
+  <video class="backdrop" id="backdrop" src="sport-art/messi-dunk.mp4" autoplay muted loop playsinline></video>
+
+  <div class="start" data-screen="start">
+    <button class="play" id="play" type="button" aria-label="Play">
+      <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true">
+        <path d="M9 5 L27 16 L9 27 Z" fill="currentColor"></path>
+      </svg>
+    </button>
+    <svg class="brush" viewBox="0 0 120 40" aria-hidden="true">
+      <path d="M50 15 H108 Q118 20 108 25 H50 Z" fill="#a0672f"></path>
+      <path d="M56 17 H104" stroke="#c48a4a" stroke-width="1.5" stroke-linecap="round"></path>
+      <rect x="34" y="13" width="17" height="14" rx="2" fill="#d4d7dc"></rect>
+      <path d="M39 13 V27 M45 13 V27" stroke="#9aa0a8" stroke-width="1.2"></path>
+      <path d="M34 14 C22 14 10 17 3 20 C10 23 22 26 34 26 Z" fill="#3a2a1a"></path>
+      <path d="M14 16.5 C9 17.8 6 19 3 20 C6 21 9 22.2 14 23.5 C12 21 12 19 14 16.5 Z" fill="#ff4d6d"></path>
+    </svg>
+  </div>
+
+  <div class="menu" data-screen="menu" hidden>
+    <button class="sport" type="button" data-sport="basketball">
+      <img src="sport-art/sport-basketball.jpg" alt="">
+      <span>Basketball</span>
+    </button>
+    <button class="sport" type="button" data-sport="tennis">
+      <img src="sport-art/sport-tennis.jpg" alt="">
+      <span>Tennis</span>
+    </button>
+    <button class="sport" type="button" data-sport="soccer">
+      <img src="sport-art/sport-soccer.jpg" alt="">
+      <span>Soccer</span>
+    </button>
+  </div>
+
+  <div class="ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="ask-title" hidden>
+    <div class="ask-box">
+      <h2 id="ask-title">Do you want to take a tutorial?</h2>
+      <div class="choices">
+        <button class="choice" id="ask-yes" type="button">Yes</button>
+        <button class="choice" id="ask-no" type="button">No</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="scene" id="court" data-screen="court" aria-label="Court from above" hidden>
+    <img class="scene-image" id="court-image" src="sport-art/court-top.jpg" alt="">
+    <div class="markers" id="markers" hidden></div>
+    <p class="caption court-caption" id="court-caption" role="status"></p>
+  </section>
+
+  <section class="scene" id="shot" data-screen="shot" aria-label="First-person view" hidden>
+    <div class="camera" id="camera">
+      <img class="scene-image" id="pov-image" src="sport-art/court-pov.jpg" alt="">
+      <img class="scene-image pov-swap" id="pov-swap" src="sport-art/pov-rim-jump.jpg" alt="">
+      <div class="pass-cast" id="pass-cast" hidden></div>
+    </div>
+    <div class="tennis-stage" id="tennis-stage" hidden>
+      <div class="tennis-opp-pov" id="tennis-opp-pov">
+        <span class="tennis-opp-shadow"></span>
+        <img src="sport-art/tennis-opp-pov-ready.png?v=2" alt="">
+      </div>
+    </div>
+    <img class="tennis-racket" id="tennis-racket" src="sport-art/tennis-racket-ready.png?v=2" alt="" hidden>
+    <img class="hands" id="hands" src="sport-art/hands-hold.png" alt="" hidden>
+    <p class="caption shot-result" id="shot-result" role="status"></p>
+  </section>
+
+  <canvas class="shot-canvas" id="shot-canvas" aria-label="Draw your line"></canvas>
+
+  <p class="scoreboard" id="scoreboard" hidden>
+    <span class="score-you">You <strong id="score-you">0</strong></span>
+    <span class="score-gap" aria-hidden="true">–</span>
+    <span class="score-opp">Opp <strong id="score-them">0</strong></span>
+  </p>
+
+  <div class="actions" id="tennis-actions" hidden>
+    <div class="action-slot" data-shot="smash">
+      <button class="action" type="button" disabled>Smash</button>
+    </div>
+    <div class="action-slot is-next" data-shot="forehand">
+      <svg class="action-pointer" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M14 2 H18 V16 H26 L16 30 L6 16 H14 Z" fill="currentColor"></path>
+      </svg>
+      <button class="action" type="button">Forehand</button>
+    </div>
+    <div class="action-slot" data-shot="spin">
+      <button class="action" type="button" disabled>Spin</button>
+    </div>
+  </div>
+
+  <div class="actions" id="actions" hidden>
+    <div class="action-slot" data-action="shoot">
+      <svg class="action-pointer" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M14 2 H18 V16 H26 L16 30 L6 16 H14 Z" fill="currentColor"></path>
+      </svg>
+      <button class="action" type="button" disabled>Shoot</button>
+    </div>
+    <div class="action-slot" data-action="pass">
+      <svg class="action-pointer" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M14 2 H18 V16 H26 L16 30 L6 16 H14 Z" fill="currentColor"></path>
+      </svg>
+      <button class="action" type="button" disabled>Pass</button>
+    </div>
+    <div class="action-slot" data-action="dribble">
+      <svg class="action-pointer" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M14 2 H18 V16 H26 L16 30 L6 16 H14 Z" fill="currentColor"></path>
+      </svg>
+      <button class="action" type="button" disabled>Dribble</button>
+    </div>
+  </div>
+
+  <div class="fade" id="fade"></div>
+
+  <script src="sport-art/stroke.js?v=11"></script>
+  <script src="sport-art/actions.js?v=9"></script>
+  <script src="sport-art/court.js?v=21"></script>
+  <script src="sport-art/ball.js?v=9"></script>
+  <script src="sport-art/net.js?v=9"></script>
+  <script src="sport-art/flight.js?v=9"></script>
+  <script src="sport-art/hands.js?v=9"></script>
+  <script src="sport-art/look.js?v=16"></script>
+  <script src="sport-art/moves.js?v=9"></script>
+  <script src="sport-art/scenes.js?v=19"></script>
+  <script src="sport-art/plates.js?v=7"></script>
+  <script src="sport-art/rally.js?v=9"></script>
+  <script src="sport-art/game.js?v=30"></script>
+  <script src="sport-art/basketball.js?v=13"></script>
+  <script src="sport-art/app.js?v=28"></script>
+</body>
+</html>
