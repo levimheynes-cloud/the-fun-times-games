@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="playroom-slime.css">
   <style>
     :root { --ink:#25221d; --paper:#f1e9d6; --red:#c6503d; --lime:#bfcc77; --blue:#86b6b1; --clay:#dca26e; }
     * { box-sizing:border-box; }
@@ -49,6 +50,8 @@
     .steps p { margin:0; font-size:13px; line-height:1.65; }
     footer { display:flex; justify-content:space-between; gap:24px; margin-top:60px; padding-top:17px; border-top:2px solid var(--ink); font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
     footer a { color:inherit; }
+    main { padding-bottom:118px; }
+    @media (max-width:720px) { main { padding-bottom:96px; } }
     @keyframes arrive { from { opacity:0; transform:translateY(22px) rotate(.7deg); } to { opacity:1; transform:none; } }
     @media (max-width:720px) {
       main { width:min(100% - 26px,1180px); padding-top:17px; }
@@ -199,5 +202,7 @@
       return node.innerHTML;
     }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <script src="playroom-slime.js"></script>
 </body>
 </html>
