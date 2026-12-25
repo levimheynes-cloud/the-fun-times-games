@@ -1,0 +1,28 @@
+.playroom-slime {
+  position: fixed;
+  right: 10px;
+  bottom: 4px;
+  z-index: 8;
+  width: min(210px, 46vw);
+  height: min(210px, 46vw);
+  pointer-events: none;
+}
+
+.playroom-slime canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.playroom-slime.is-happy {
+  filter: drop-shadow(0 0 22px rgba(186, 255, 92, 0.85));
+}
+
+@media (max-width: 720px) {
+  .playroom-slime {
+    width: min(104px, 28vw);
+    height: min(104px, 28vw);
+    right: 2px;
+    bottom: -10px;
+  }
+}
