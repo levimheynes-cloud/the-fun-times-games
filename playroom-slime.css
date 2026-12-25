@@ -15,7 +15,7 @@
 }
 
 .playroom-slime.is-happy {
-  filter: drop-shadow(0 0 16px rgba(186, 255, 92, 0.7));
+  filter: drop-shadow(0 0 10px rgba(196, 255, 86, 0.95)) drop-shadow(0 0 22px rgba(168, 255, 72, 0.7));
 }
 
 @media (max-width: 720px) {

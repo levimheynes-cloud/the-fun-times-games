@@ -54,7 +54,37 @@
   eyeGlow.position.set(0, 0.12, 0.7);
   slime.add(eyeGlow);
 
-  const eyeMat = slime.userData.eyes[0].children[0].material;
+  const eyeMats = [];
+  const eyeHalos = [];
+  slime.userData.eyes.forEach((eye) => {
+    const ball = eye.children[0];
+    const mat = ball.material.clone();
+    mat.emissive = new THREE.Color(0x000000);
+    mat.emissiveIntensity = 0;
+    mat.toneMapped = false;
+    ball.material = mat;
+    ball.renderOrder = 3;
+    eyeMats.push(mat);
+
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.23, 0.034, 10, 28),
+      new THREE.MeshBasicMaterial({
+        color: 0xd4ff55,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        toneMapped: false
+      })
+    );
+    halo.scale.set(0.96, 1.24, 1);
+    halo.position.z = 0.07;
+    halo.renderOrder = 5;
+    eye.add(halo);
+    eyeHalos.push(halo);
+    eye.children[1].renderOrder = 4;
+    eye.children[2].renderOrder = 4;
+  });
 
   let mouseX = window.innerWidth * 0.72;
   let mouseY = window.innerHeight * 0.42;
@@ -137,9 +167,19 @@
     SlimeBattleSlime.updateSlime(slime, time, hop);
     lookWithEyes();
 
-    eyeMat.emissive.setHex(0x000000);
-    eyeMat.emissiveIntensity = 0;
-    eyeGlow.intensity = happyMix * 0.85;
+    eyeMats.forEach((mat) => {
+      mat.color.setHex(0x171717);
+      mat.emissive.setRGB(0.18 * happyMix, 0.55 * happyMix, 0.05 * happyMix);
+      mat.emissiveIntensity = happyMix * 0.45;
+    });
+    slime.userData.eyes.forEach((eye) => {
+      eye.children[1].scale.setScalar(1 + happyMix * 0.18);
+      eye.children[2].scale.setScalar(1 + happyMix * 0.12);
+    });
+    eyeHalos.forEach((halo) => {
+      halo.material.opacity = happyMix * 0.95;
+    });
+    eyeGlow.intensity = happyMix * 1.4;
     slime.userData.blushes.forEach((blush) => {
       blush.material.opacity = 0.7 + happyMix * 0.25;
     });
@@ -153,6 +193,8 @@
 
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("mousemove", onMove, { passive: true });
+  window.addEventListener("pointerover", onMove, { passive: true });
+  window.addEventListener("mouseover", onMove, { passive: true });
   window.addEventListener("touchmove", (event) => {
     const touch = event.touches[0];
     if (touch) onMove(touch);
