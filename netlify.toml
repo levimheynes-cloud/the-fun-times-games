@@ -22,7 +22,7 @@ for = "/mods/files/*"
   X-Content-Type-Options = "nosniff"
 
 [[headers]]
-for = "/One Block (Bedrock)/*.mcworld"
+for = "/mods/one-block/bedrock/*.mcworld"
 [headers.values]
  Content-Type = "application/octet-stream"
  Content-Disposition = "attachment"
@@ -30,7 +30,7 @@ for = "/One Block (Bedrock)/*.mcworld"
  X-Content-Type-Options = "nosniff"
 
 [[headers]]
-for = "/Most Tools Z/*.mcaddon"
+for = "/mods/most-tools-z/*.mcaddon"
 [headers.values]
  Content-Type = "application/octet-stream"
  Content-Disposition = "attachment"

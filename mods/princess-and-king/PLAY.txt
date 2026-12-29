@@ -1,0 +1,13 @@
+Princess and king does not change X-Ray or Most Tools Z.
+
+The first player who joins the world is the Princess. The second player who joins is the King. Later players are neither. The roles stay with those players when they leave and come back.
+
+Both get a Magic Wand. Tap a block with the wand. Pick a group, then a block, and that block changes into it. Ores are the first group. The other groups are every other block, listed by letter. Close the list if you do not want to change it. Bedrock cannot be changed.
+
+The Princess wears a gold crown with a pink jewel, and a pink dress with puffed sleeves, a gold belt, and a skirt. They stay on her, including in the water. Anyone else who picks them up loses them.
+
+When the Princess enters water she becomes a mermaid. She gets water breathing so she does not drown, dolphin's grace and speed so she swims faster, and bubbles around her. Leaving the water removes those effects. The crown and dress stay.
+
+While the King is touching water, hits and other damage do not stick. His health stays where it was, the hit's knockback is cleared, and fire on him goes out. Out of the water he can be hurt again.
+
+AirDrop princess-and-king.mcaddon from the Desktop to the iPad and open it in Minecraft. Turn on both Princess and king packs. This world will not earn achievements while the behavior pack is on.

@@ -8,7 +8,7 @@
         "loader": "Bedrock",
         "version": "1.1.0",
         "size": "27 KB",
-        "file": "One Block (Bedrock)/One Block.mcworld"
+        "file": "mods/one-block/bedrock/one-block.mcworld"
       }
     ]
   },
@@ -21,7 +21,7 @@
         "loader": "Bedrock",
         "version": "1.48.0",
         "size": "132 KB",
-        "file": "Most Tools Z/Most Tools Z.mcaddon"
+        "file": "mods/most-tools-z/most-tools-z.mcaddon"
       }
     ]
   }

@@ -1,52 +1,52 @@
 [
   {
     "title": "Baby Dragon Defender",
-    "path": "baby%20dragon%20game.html",
+    "path": "games/baby-dragon-defender/",
     "number": "01"
   },
   {
     "title": "Apple & Cherry Pixel Quest",
-    "path": "apple_and_cherry_pixel_quest.html",
+    "path": "games/apple-and-cherry-pixel-quest/",
     "number": "02"
   },
   {
     "title": "Monster Keep",
-    "path": "monster-keep.html",
+    "path": "games/monster-keep/",
     "number": "03"
   },
   {
     "title": "Glimmer Deep",
-    "path": "glimmer-deep.html",
+    "path": "games/glimmer-deep/",
     "number": "04"
   },
   {
     "title": "Book Batches",
-    "path": "Book%20Batches/Book%20Batches.html",
+    "path": "games/book-batches/",
     "number": "05"
   },
   {
     "title": "Sport Art",
-    "path": "Sport%20Art.html",
+    "path": "games/sport-art/",
     "number": "06"
   },
   {
     "title": "Slime Battle",
-    "path": "Slime%20Battle.html",
+    "path": "games/slime-battle/",
     "number": "07"
   },
   {
     "title": "Horror Book Escape",
-    "path": "Horror%20Book%20Escape.html",
+    "path": "games/horror-book-escape/",
     "number": "08"
   },
   {
     "title": "Illegal Duels",
-    "path": "Illegal%20Duels%20%5BRELEASE%5D.html",
+    "path": "games/illegal-duels/",
     "number": "09"
   },
   {
     "title": "Three Way Mahem",
-    "path": "Three%20Way%20Mahem.html",
+    "path": "games/three-way-mahem/",
     "number": "10"
   }
 ]
