@@ -1,4 +1,4 @@
-Princess and king does not change X-Ray or Most Tools Z.
+Princess and king does not change Most Tools Z.
 
 The first player who joins the world is the Princess. The second player who joins is the King. Later players are neither. The roles stay with those players when they leave and come back.
 

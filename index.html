@@ -103,7 +103,7 @@
           modPreview.innerHTML = '<div class="empty">The chest is ready. The first jar will show up here.</div>';
           return;
         }
-        modPreview.innerHTML = list.slice(0, 4).map((mod) => {
+        modPreview.innerHTML = list.map((mod) => {
           const title = escapeHtml(mod.title);
           const downloads = Array.isArray(mod.downloads) ? mod.downloads : [];
           const first = downloads[0] || {};
