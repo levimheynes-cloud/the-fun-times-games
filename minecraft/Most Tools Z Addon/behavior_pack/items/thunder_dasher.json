@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:thunder_dasher",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:thunder_dasher",
+      "minecraft:display_name": {
+        "value": "item.mosttoolsz:thunder_dasher.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 8,
+      "minecraft:tags": {
+        "tags": ["minecraft:is_sword"]
+      }
+    }
+  }
+}

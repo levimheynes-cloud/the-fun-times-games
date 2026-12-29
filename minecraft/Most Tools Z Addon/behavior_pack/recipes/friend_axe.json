@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mosttoolsz:friend_axe"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      " D ",
+      " AI",
+      "   "
+    ],
+    "key": {
+      "D": { "item": "minecraft:pink_dye" },
+      "I": { "item": "mosttoolsz:ominous_ingot" },
+      "A": [
+        { "item": "minecraft:wooden_axe" },
+        { "item": "minecraft:stone_axe" },
+        { "item": "minecraft:iron_axe" },
+        { "item": "minecraft:golden_axe" },
+        { "item": "minecraft:diamond_axe" },
+        { "item": "minecraft:netherite_axe" }
+      ]
+    },
+    "unlock": [
+      { "item": "mosttoolsz:ominous_ingot" }
+    ],
+    "result": {
+      "item": "mosttoolsz:friend_axe"
+    }
+  }
+}

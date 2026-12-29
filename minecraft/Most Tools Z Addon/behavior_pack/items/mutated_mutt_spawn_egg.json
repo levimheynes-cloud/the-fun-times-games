@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:mutated_mutt_spawn_egg",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.spawnEgg"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:mutated_mutt_spawn_egg",
+      "minecraft:display_name": {
+        "value": "Mutated Mutt Spawn Egg"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:entity_placer": {
+        "entity": "mosttoolsz:mutated_mutt"
+      }
+    }
+  }
+}

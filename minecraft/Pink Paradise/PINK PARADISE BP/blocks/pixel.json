@@ -1,0 +1,140 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "pink_paradise:pixel",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "pink_paradise:color": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "pink_paradise:pixel_0",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:light_dampening": 15,
+      "minecraft:loot": "loot_tables/blocks/pixel.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('pink_paradise:color') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_1",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_2",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_3",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_4",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_5",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_6",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_7",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 8",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_8",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('pink_paradise:color') == 9",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "pink_paradise:pixel_9",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

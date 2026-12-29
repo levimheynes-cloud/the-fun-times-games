@@ -1,0 +1,108 @@
+{
+  "resource_pack_name": "pink_paradise",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "boat": {
+      "textures": [
+        "textures/items/cherry_boat",
+        "textures/items/cherry_boat",
+        "textures/items/cherry_boat",
+        "textures/items/cherry_boat",
+        "textures/items/cherry_boat",
+        "textures/items/cherry_boat",
+        "textures/items/cherry_boat",
+        "textures/items/bamboo_raft",
+        "textures/items/cherry_boat",
+        "textures/items/pale_oak_boat",
+        "textures/items/poplar_boat"
+      ]
+    },
+    "chest_boat": {
+      "textures": [
+        "textures/items/cherry_chest_boat",
+        "textures/items/cherry_chest_boat",
+        "textures/items/cherry_chest_boat",
+        "textures/items/cherry_chest_boat",
+        "textures/items/cherry_chest_boat",
+        "textures/items/cherry_chest_boat",
+        "textures/items/cherry_chest_boat",
+        "textures/items/bamboo_chest_raft",
+        "textures/items/cherry_chest_boat",
+        "textures/items/pale_oak_chest_boat",
+        "textures/items/poplar_chest_boat"
+      ]
+    },
+    "wooden_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "spruce_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "birch_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "jungle_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "acacia_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "dark_oak_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "mangrove_door": {
+      "textures": "textures/items/cherry_door"
+    },
+    "pink_bone": {
+      "textures": "textures/items/pink_bone"
+    },
+    "canvas": {
+      "textures": "textures/items/canvas"
+    },
+    "paintbrush": {
+      "textures": "textures/items/paintbrush"
+    },
+    "sign": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "sign_spruce": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "sign_birch": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "sign_jungle": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "sign_acacia": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "sign_darkoak": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "mangrove_sign": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "sign_oak_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    },
+    "sign_spruce_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    },
+    "sign_birch_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    },
+    "sign_jungle_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    },
+    "sign_acacia_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    },
+    "sign_darkoak_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    },
+    "sign_mangrove_hanging": {
+      "textures": "textures/items/cherry_hanging_sign"
+    }
+  }
+}

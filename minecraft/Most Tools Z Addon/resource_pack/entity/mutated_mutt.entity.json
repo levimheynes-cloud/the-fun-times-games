@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "mosttoolsz:mutated_mutt",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/mutated_mutt"
+      },
+      "geometry": {
+        "default": "geometry.mosttoolsz.mutated_mutt"
+      },
+      "animations": {
+        "walk": "animation.mosttoolsz.mutated_mutt.walk",
+        "look": "animation.mosttoolsz.mutated_mutt.look"
+      },
+      "scripts": {
+        "animate": ["walk", "look"]
+      },
+      "render_controllers": ["controller.render.mosttoolsz.mutated_mutt"],
+      "spawn_egg": {
+        "base_color": "#CECECE",
+        "overlay_color": "#FF6612"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+entity.pink_paradise:flower_dog.name=Pink Flower Dog
+item.spawn_egg.entity.pink_paradise:flower_dog.name=Pink Flower Dog Spawn Egg
+item.pink_paradise:pink_bone.name=Pink Bone
+item.pink_paradise:pink_bone=Pink Bone
+item.pink_paradise:canvas.name=Canvas
+item.pink_paradise:canvas=Canvas
+item.pink_paradise:paintbrush.name=Paintbrush
+item.pink_paradise:paintbrush=Paintbrush
+tile.pink_paradise:pixel.name=Canvas Pixel

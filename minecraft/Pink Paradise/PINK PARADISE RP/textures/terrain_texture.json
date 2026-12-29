@@ -1,0 +1,450 @@
+{
+  "resource_pack_name": "pink_paradise",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "grass_top": {
+      "textures": "textures/blocks/pink_grass_top"
+    },
+    "grass_carried_top": {
+      "textures": "textures/blocks/pink_grass_carried"
+    },
+    "grass_side": {
+      "textures": [
+        {
+          "path": "textures/blocks/pink_grass_side",
+          "overlay_color": "#FF8FCB"
+        }
+      ]
+    },
+    "grass_carried": {
+      "textures": {
+        "path": "textures/blocks/pink_grass_side_carried",
+        "overlay_color": "#FF8FCB"
+      }
+    },
+    "planks": {
+      "textures": [
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cherry_planks"
+      ]
+    },
+    "oak_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "spruce_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "birch_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "jungle_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "acacia_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "dark_oak_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "mangrove_planks": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "wood_oak": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "wood_spruce": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "wood_birch": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "wood_jungle": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "wood_acacia": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "wood_big_oak": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "spruce_sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "birch_sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "jungle_sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "acacia_sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "darkoak_sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "mangrove_sign": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "oak_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "oak_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "spruce_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "spruce_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "birch_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "birch_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "jungle_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "jungle_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "acacia_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "acacia_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "dark_oak_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "dark_oak_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "mangrove_log_side": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "mangrove_log_top": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "oak_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "spruce_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "birch_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "jungle_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "acacia_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "dark_oak_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "mangrove_wood": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "stripped_oak_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_oak_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_spruce_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_spruce_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_birch_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_birch_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_jungle_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_jungle_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_acacia_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_acacia_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_dark_oak_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_dark_oak_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_mangrove_log_side": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_mangrove_log_top": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "stripped_oak_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_spruce_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_birch_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_jungle_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_acacia_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_dark_oak_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "stripped_mangrove_wood": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "oak_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "oak_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "spruce_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "spruce_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "birch_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "birch_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "jungle_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "jungle_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "acacia_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "acacia_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "big_oak_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "big_oak_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "mangrove_leaves": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "mangrove_leaves_carried": {
+      "textures": [
+        "textures/blocks/cherry_leaves",
+        "textures/blocks/cherry_leaves_opaque"
+      ]
+    },
+    "oak_sapling": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "spruce_sapling": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "birch_sapling": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "jungle_sapling": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "acacia_sapling": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "dark_oak_sapling": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "mangrove_propagule": {
+      "textures": [
+        "textures/blocks/cherry_sapling",
+        "textures/blocks/cherry_sapling"
+      ]
+    },
+    "mangrove_propagule_item": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "spruce_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "birch_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "jungle_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "acacia_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "dark_oak_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "mangrove_trapdoor": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "mangrove_door_top": {
+      "textures": "textures/blocks/cherry_door_top"
+    },
+    "mangrove_door_bottom": {
+      "textures": "textures/blocks/cherry_door_bottom"
+    },
+    "door_lower": {
+      "textures": [
+        "textures/blocks/cherry_door_bottom",
+        "textures/blocks/cherry_door_bottom",
+        "textures/blocks/cherry_door_bottom",
+        "textures/blocks/cherry_door_bottom",
+        "textures/blocks/cherry_door_bottom",
+        "textures/blocks/cherry_door_bottom",
+        "textures/blocks/door_iron_lower"
+      ]
+    },
+    "door_upper": {
+      "textures": [
+        "textures/blocks/cherry_door_top",
+        "textures/blocks/cherry_door_top",
+        "textures/blocks/cherry_door_top",
+        "textures/blocks/cherry_door_top",
+        "textures/blocks/cherry_door_top",
+        "textures/blocks/cherry_door_top",
+        "textures/blocks/door_iron_upper"
+      ]
+    },
+    "stone_slab_top": {
+      "textures": [
+        "textures/blocks/stone_slab_top",
+        "textures/blocks/sandstone_top",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cobblestone",
+        "textures/blocks/brick",
+        "textures/blocks/stonebrick",
+        "textures/blocks/quartz_block_top",
+        "textures/blocks/nether_brick"
+      ]
+    },
+    "stone_slab_bottom": {
+      "textures": [
+        "textures/blocks/stone_slab_top",
+        "textures/blocks/sandstone_bottom",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cobblestone",
+        "textures/blocks/brick",
+        "textures/blocks/stonebrick",
+        "textures/blocks/quartz_block_top",
+        "textures/blocks/nether_brick"
+      ]
+    },
+    "stone_slab_side": {
+      "textures": [
+        "textures/blocks/stone_slab_side",
+        "textures/blocks/sandstone_normal",
+        "textures/blocks/cherry_planks",
+        "textures/blocks/cobblestone",
+        "textures/blocks/brick",
+        "textures/blocks/stonebrick",
+        "textures/blocks/quartz_block_side",
+        "textures/blocks/nether_brick"
+      ]
+    },
+    "pink_paradise:pixel_0": {
+      "textures": "textures/blocks/pixel_white"
+    },
+    "pink_paradise:pixel_1": {
+      "textures": "textures/blocks/pixel_pink"
+    },
+    "pink_paradise:pixel_2": {
+      "textures": "textures/blocks/pixel_red"
+    },
+    "pink_paradise:pixel_3": {
+      "textures": "textures/blocks/pixel_orange"
+    },
+    "pink_paradise:pixel_4": {
+      "textures": "textures/blocks/pixel_yellow"
+    },
+    "pink_paradise:pixel_5": {
+      "textures": "textures/blocks/pixel_green"
+    },
+    "pink_paradise:pixel_6": {
+      "textures": "textures/blocks/pixel_blue"
+    },
+    "pink_paradise:pixel_7": {
+      "textures": "textures/blocks/pixel_purple"
+    },
+    "pink_paradise:pixel_8": {
+      "textures": "textures/blocks/pixel_brown"
+    },
+    "pink_paradise:pixel_9": {
+      "textures": "textures/blocks/pixel_black"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:chest_boat",
+      "textures": {
+        "default": "textures/entity/boat/chest_boat_cherry",
+        "oak": "textures/entity/boat/chest_boat_cherry",
+        "spruce": "textures/entity/boat/chest_boat_cherry",
+        "birch": "textures/entity/boat/chest_boat_cherry",
+        "jungle": "textures/entity/boat/chest_boat_cherry",
+        "acacia": "textures/entity/boat/chest_boat_cherry",
+        "darkoak": "textures/entity/boat/chest_boat_cherry",
+        "mangrove": "textures/entity/boat/chest_boat_cherry",
+        "bamboo": "textures/entity/boat/chest_boat_bamboo",
+        "cherry": "textures/entity/boat/chest_boat_cherry",
+        "paleoak": "textures/entity/boat/chest_boat_pale_oak",
+        "poplar": "textures/entity/boat/chest_boat_poplar"
+      },
+      "geometry": {
+        "default": "geometry.chest_boat"
+      }
+    }
+  }
+}

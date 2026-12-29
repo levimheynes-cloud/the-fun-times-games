@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Most Tools Z",
+    "description": "no school lolz",
+    "uuid": "232beee0-57a8-4a2c-b18d-67a433a1bf4f",
+    "version": [1, 48, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    {
+      "description": "Most Tools Z behavior",
+      "type": "data",
+      "uuid": "34ba0e36-d21d-4d43-b226-b2e3777d0d88",
+      "version": [1, 48, 0]
+    },
+    {
+      "description": "Most Tools Z script",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "daf1600d-8fd9-4fad-8677-51c89eef7f0e",
+      "entry": "scripts/main.js",
+      "version": [1, 48, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a6ea732a-ad9b-42c1-ac5c-09d8d11a6aa4",
+      "version": [1, 48, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    }
+  ]
+}

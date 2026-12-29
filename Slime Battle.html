@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slime Battle</title>
-  <link rel="stylesheet" href="slime-battle/styles.css?v=9">
+  <link rel="stylesheet" href="slime-battle/styles.css?v=16">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -13,14 +13,30 @@
     <i id="health-fill"></i>
   </div>
   <div id="enemy-hp" hidden>
-    <span>Wild Slime</span>
+    <span id="enemy-hp-name">Wild Slime</span>
     <i id="enemy-hp-fill"></i>
+  </div>
+  <div id="ally-hp" hidden>
+    <span id="ally-hp-name">Blue Slime</span>
+    <i id="ally-hp-fill"></i>
+  </div>
+  <div id="dialogue" hidden>
+    <strong id="dialogue-speaker">Archer</strong>
+    <p id="dialogue-text"></p>
+    <span>Click to continue</span>
+  </div>
+  <div id="name-slime" hidden>
+    <strong>Name your slime</strong>
+    <p>Anything under 15 letters.</p>
+    <input id="slime-name" maxlength="14" autocomplete="off">
+    <button id="btn-name" type="button">Confirm</button>
   </div>
   <div id="battle" hidden>
     <p id="battle-note"></p>
     <div id="backpack-panel" hidden>
       <strong>Backpack</strong>
-      <p>A wooden sword is already in your hand. The rest of the pack is empty.</p>
+      <p id="backpack-text">A wooden sword is already in your hand. The rest of the pack is empty.</p>
+      <button id="btn-berry" type="button" hidden>Use berry</button>
     </div>
     <div id="battle-actions">
       <button id="btn-attack" type="button">
@@ -36,15 +52,28 @@
         <span>Backpack</span>
       </button>
     </div>
+    <div id="attack-choice" hidden>
+      <button id="btn-sword" type="button">Sword</button>
+      <button id="btn-slime" type="button">Slime</button>
+    </div>
   </div>
+  <div id="orb-choice" hidden>
+    <strong>The glowing orb can strengthen your slime.</strong>
+    <button id="btn-dmg" type="button">+20% Slime Damage</button>
+    <button id="btn-hp" type="button">+20% Slime HP</button>
+  </div>
+  <button id="btn-swish" type="button" hidden>Swish</button>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <script src="slime-battle/forest.js?v=5"></script>
+  <script src="slime-battle/forest.js?v=17"></script>
   <script src="slime-battle/slime.js?v=8"></script>
   <script src="slime-battle/bubble.js?v=7"></script>
-  <script src="slime-battle/player.js?v=9"></script>
-  <script src="slime-battle/sound.js?v=2"></script>
-  <script src="slime-battle/cutscene.js?v=19"></script>
-  <script src="slime-battle/encounter.js?v=4"></script>
-  <script src="slime-battle/game.js?v=29"></script>
+  <script src="slime-battle/player.js?v=14"></script>
+  <script src="slime-battle/archer.js?v=5"></script>
+  <script src="slime-battle/village.js?v=5"></script>
+  <script src="slime-battle/sound.js?v=7"></script>
+  <script src="slime-battle/cutscene.js?v=20"></script>
+  <script src="slime-battle/encounter.js?v=20"></script>
+  <script src="slime-battle/story.js?v=17"></script>
+  <script src="slime-battle/game.js?v=36"></script>
 </body>
 </html>

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mosttoolsz:companion_whistle"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "ISI",
+      " S ",
+      " S "
+    ],
+    "key": {
+      "I": { "item": "mosttoolsz:ominous_ingot" },
+      "S": { "item": "minecraft:stick" }
+    },
+    "unlock": [
+      { "item": "mosttoolsz:ominous_ingot" }
+    ],
+    "result": {
+      "item": "mosttoolsz:companion_whistle"
+    }
+  }
+}

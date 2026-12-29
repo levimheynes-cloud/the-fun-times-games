@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:speedster_leggings",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.leggings"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:speedster_leggings",
+      "minecraft:display_name": {
+        "value": "Speedster Leggings"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 8
+      },
+      "minecraft:tags": {
+        "tags": ["minecraft:is_armor"]
+      }
+    }
+  }
+}

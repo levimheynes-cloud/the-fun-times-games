@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:emerald_sword",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:emerald_sword",
+      "minecraft:display_name": {
+        "value": "Emerald Sword"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 6,
+      "minecraft:tags": {
+        "tags": ["minecraft:is_sword"]
+      }
+    }
+  }
+}

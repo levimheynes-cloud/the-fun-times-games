@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Princess and king",
+    "description": "KING IS COOOOL",
+    "uuid": "7c1e9a40-2b58-4f6d-9c13-8a4e0d71b2f5",
+    "version": [1, 8, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    {
+      "description": "Princess and king behavior",
+      "type": "data",
+      "uuid": "3e8b14c2-9a70-4d55-b6e1-2f0c8a91d447",
+      "version": [1, 8, 0]
+    },
+    {
+      "description": "Princess and king script",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "91d4a6e8-3c12-4b7f-8e50-6a1b9c3d0f28",
+      "entry": "scripts/main.js",
+      "version": [1, 8, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5b2f8c14-6e90-4a33-9d17-c4a8e1b07f62",
+      "version": [1, 8, 0]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

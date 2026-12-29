@@ -1,0 +1,199 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "pink_paradise:flower_dog",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "pink_paradise:wild": {
+        "minecraft:tameable": {
+          "probability": 1.0,
+          "tame_items": [
+            "pink_paradise:pink_bone"
+          ],
+          "tame_event": {
+            "event": "minecraft:on_tame",
+            "target": "self"
+          }
+        }
+      },
+      "pink_paradise:tamed": {
+        "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
+        "minecraft:sittable": {
+          "sit_event": {
+            "event": "pink_paradise:chat_sit",
+            "target": "self"
+          },
+          "stand_event": {
+            "event": "pink_paradise:chat_stand",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.stay_while_sitting": {
+          "priority": 2
+        },
+        "minecraft:behavior.sit": {
+          "priority": 3
+        },
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.0,
+          "start_distance": 10,
+          "stop_distance": 2,
+          "post_teleport_distance": -1
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2
+        }
+      },
+      "pink_paradise:following": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.0,
+          "start_distance": 10,
+          "stop_distance": 2,
+          "post_teleport_distance": -1
+        }
+      },
+      "pink_paradise:staying": {
+        "minecraft:movement": {
+          "value": 0.0
+        }
+      },
+      "pink_paradise:puppy_eyes": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "flower_dog",
+          "wolf",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 0.85
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:nameable": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/flower_dog.json"
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.4
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 3,
+        "speed_multiplier": 1.1,
+        "items": [
+          "pink_paradise:pink_bone"
+        ]
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 8.0
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "pink_paradise:wild"
+          ]
+        }
+      },
+      "minecraft:on_tame": {
+        "remove": {
+          "component_groups": [
+            "pink_paradise:wild"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pink_paradise:tamed",
+            "pink_paradise:following"
+          ]
+        }
+      },
+      "pink_paradise:puppy_eyes": {
+        "add": {
+          "component_groups": [
+            "pink_paradise:puppy_eyes"
+          ]
+        }
+      },
+      "pink_paradise:stand_up": {
+        "remove": {
+          "component_groups": [
+            "pink_paradise:puppy_eyes"
+          ]
+        }
+      },
+      "pink_paradise:chat_sit": {
+        "remove": {
+          "component_groups": [
+            "pink_paradise:following"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pink_paradise:staying",
+            "pink_paradise:puppy_eyes"
+          ]
+        }
+      },
+      "pink_paradise:chat_stand": {
+        "remove": {
+          "component_groups": [
+            "pink_paradise:staying",
+            "pink_paradise:puppy_eyes"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "pink_paradise:following"
+          ]
+        }
+      }
+    }
+  }
+}

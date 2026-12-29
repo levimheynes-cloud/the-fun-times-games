@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mosttoolsz:devilish_shield",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/models/devilish_shield",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.mosttoolsz.devilish_shield"
+      },
+      "animations": {
+        "hold": "animation.mosttoolsz.devilish_shield.hold"
+      },
+      "scripts": {
+        "animate": ["hold"]
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}

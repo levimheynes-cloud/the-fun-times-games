@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:boat",
+      "textures": {
+        "default": "textures/entity/boat/cherry_boat",
+        "acacia": "textures/entity/boat/cherry_boat",
+        "birch": "textures/entity/boat/cherry_boat",
+        "darkoak": "textures/entity/boat/cherry_boat",
+        "jungle": "textures/entity/boat/cherry_boat",
+        "oak": "textures/entity/boat/cherry_boat",
+        "spruce": "textures/entity/boat/cherry_boat",
+        "mangrove": "textures/entity/boat/cherry_boat",
+        "bamboo": "textures/entity/boat/bamboo_raft",
+        "cherry": "textures/entity/boat/cherry_boat",
+        "paleoak": "textures/entity/boat/pale_oak_boat",
+        "poplar": "textures/entity/boat/poplar_boat"
+      },
+      "geometry": {
+        "default": "geometry.boat"
+      }
+    }
+  }
+}

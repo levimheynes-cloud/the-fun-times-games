@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "PINK PARADISE",
+    "description": "PINK PARADISE",
+    "uuid": "6393ee09-e2a5-437b-8da8-009abad7b8d6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4a07ff98-8c02-4aec-9ce3-d6c677a68a4f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "1e541158-00b0-4358-aa69-26ba782bf6a7",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a95a6f77-221d-4fbb-90a1-138dbec053e3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "beta"
+    }
+  ]
+}

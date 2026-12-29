@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "PINK PARADISE",
+    "description": "PINK PARADISE",
+    "uuid": "a95a6f77-221d-4fbb-90a1-138dbec053e3",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "16780dc2-ad50-4ffe-acba-32fff368a52d",
+      "version": [1, 0, 0]
+    }
+  ]
+}

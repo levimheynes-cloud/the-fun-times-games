@@ -1,0 +1,43 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:homing_bow",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.bow"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:homing_bow",
+      "minecraft:display_name": {
+        "value": "Homing Bow"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 384
+      },
+      "minecraft:enchantable": {
+        "slot": "bow",
+        "value": 1
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 3600,
+        "movement_modifier": 0.35
+      },
+      "minecraft:shooter": {
+        "ammunition": [
+          {
+            "item": "minecraft:arrow",
+            "use_offhand": true,
+            "search_inventory": true,
+            "use_in_creative": true
+          }
+        ],
+        "max_draw_duration": 1,
+        "scale_power_by_draw_duration": true,
+        "charge_on_draw": false
+      }
+    }
+  }
+}

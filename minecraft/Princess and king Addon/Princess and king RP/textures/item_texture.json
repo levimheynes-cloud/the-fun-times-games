@@ -1,0 +1,16 @@
+{
+  "texture_data": {
+    "wand": {
+      "textures": "textures/items/princessking_wand"
+    },
+    "princessking:wand": {
+      "textures": "textures/items/princessking_wand"
+    },
+    "princessking:crown": {
+      "textures": "textures/items/princessking_crown"
+    },
+    "princessking:dress": {
+      "textures": "textures/items/princessking_dress"
+    }
+  }
+}

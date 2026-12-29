@@ -1,0 +1,24 @@
+One Block for Minecraft Java Edition 26.3 (also loads on 26.4 snapshots)
+
+This is the same game as the Bedrock One Block world. You start on one grass block over the void. Breaking it gives the normal Java drop, then rolls the next result for everybody. There are 15 phases. The first 14 last 300 shared breaks each. End City then stays forever. The break count is never shown.
+
+The pack only changes the Java world. It does not touch the Bedrock world.
+
+How to play
+1. Open Minecraft Java 26.3.
+2. Create New World. Game Mode: Survival. Difficulty: Normal.
+3. World type: Superflat. Preset: The Void.
+4. Open Data Packs, then Open Pack Folder.
+5. Copy the oneblock folder from this One Block (Java) folder into that pack folder.
+6. Move One Block onto the selected side.
+7. Create the world.
+
+You appear on the grass block at 0, 64, 0. Natural mob spawning is off. When you die, you respawn on the block. A new phase shows its name, and a yellow number counts down from 30 while the block is bedrock.
+
+If you add the pack to a world that already exists, turn on Allow Cheats, copy oneblock into that world's datapacks folder, then run:
+
+/reload
+
+Changing the phases later: edit tools/phases.py, then from this folder run:
+
+python3 tools/build_datapack.py

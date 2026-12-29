@@ -11,9 +11,9 @@
   const scene = new THREE.Scene();
   scene.background = skyTexture();
   scene.environment = studioEnv(renderer);
-  scene.fog = new THREE.Fog(0xc4a882, 14, 30);
+  scene.fog = new THREE.Fog(0xc4a882, 16, 54);
 
-  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 50);
+  const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 90);
   camera.position.set(0, 9.2, 6.4);
 
   scene.add(new THREE.HemisphereLight(0xffd2b0, 0x4a5a38, 1.15));
@@ -32,7 +32,10 @@
   fill.position.set(-5, 4, -3);
   scene.add(fill);
 
-  scene.add(SlimeBattleForest.createForest());
+  const forest = SlimeBattleForest.createForest();
+  scene.add(forest);
+  let lastPlayerX = 0;
+  let lastPlayerZ = 0;
 
   const slime = SlimeBattleSlime.createSlime();
   scene.add(slime);
@@ -42,8 +45,13 @@
   scene.add(player);
   const cutscene = SlimeBattleCutscene.create(scene);
   const encounter = SlimeBattleEncounter.create(scene);
+  const story = SlimeBattleStory.create(scene);
+  SlimeBattleStory.bindName(story, encounter, { player, blue: cutscene.blue });
   let cutsceneOn = false;
   let encounterOn = false;
+  let storyOn = false;
+  let heardHeart = false;
+  let heardHop = false;
 
   const playerShadow = new THREE.Mesh(
     new THREE.CircleGeometry(0.46, 20),
@@ -108,8 +116,23 @@
   function tick(now) {
     const time = now * 0.001;
     const hop = hopAt(time);
-    if (encounterOn) {
+    if (storyOn) {
+      SlimeBattleStory.update(story, encounter, { player, camera, blue: cutscene.blue }, time);
+      if (story.phase === "fight") {
+        storyOn = false;
+        encounterOn = true;
+        SlimeBattleEncounter.startOrbBattle(encounter);
+      }
+    } else if (encounterOn) {
       SlimeBattleEncounter.update(encounter, { player, camera, blue: cutscene.blue }, time);
+      if (encounter.phase === "story") {
+        storyOn = true;
+        SlimeBattleStory.begin(story, encounter, { player, camera, blue: cutscene.blue });
+      } else if (encounter.phase === "orbLoot" && story.phase === "fight") {
+        storyOn = true;
+        encounterOn = false;
+        SlimeBattleStory.resumeAfterFight(story, encounter);
+      }
     } else if (!cutsceneOn) {
       slime.position.set(
         Math.sin(time * 1.1) * 0.08,
@@ -121,6 +144,18 @@
       SlimeBattleSlime.setMood(slime, time > 0.7 ? "curious" : "happy");
       SlimeBattleSlime.updateSlime(slime, time, hop);
       SlimeBattleBubble.updateBubble(bubble, slime, time);
+      if (!heardHeart && SlimeBattleSound.running()) {
+        heardHeart = true;
+        SlimeBattleSound.playHeart();
+        SlimeBattleSound.playBubble();
+      }
+      if (hop > 0.92 && !heardHop) {
+        heardHop = true;
+        SlimeBattleSound.playHop();
+      }
+      if (hop < 0.25) heardHop = false;
+      if (time > 0.7 && time < 3.1) SlimeBattleSound.playStep();
+      if (Math.sin(time * 0.35) > 0.98) SlimeBattleSound.playBird();
       const arrived = SlimeBattlePlayer.updatePlayer(player, time, slime);
       if (arrived) {
         SlimeBattleBubble.alertBubble(bubble);
@@ -132,7 +167,10 @@
       camera.lookAt(0.05, 0.55, focusZ);
     } else {
       SlimeBattleCutscene.update(cutscene, { slime, player, bubble, camera }, time);
-      if (cutscene.finished) encounterOn = true;
+      if (cutscene.finished) {
+        encounterOn = true;
+        document.getElementById("health").hidden = true;
+      }
     }
     shadow.position.x = slime.position.x;
     shadow.position.z = slime.position.z;
@@ -143,6 +181,10 @@
     playerShadow.position.x = player.position.x;
     playerShadow.position.z = player.position.z;
     playerShadow.visible = player.visible && player.rotation.x > -1;
+    const moved = Math.hypot(player.position.x - lastPlayerX, player.position.z - lastPlayerZ) > 0.01;
+    lastPlayerX = player.position.x;
+    lastPlayerZ = player.position.z;
+    SlimeBattleForest.updateGrass(forest, player, moved, time);
     renderer.render(scene, camera);
     requestAnimationFrame(tick);
   }

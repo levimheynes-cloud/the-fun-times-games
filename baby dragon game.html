@@ -2,11 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=34017ee1-cf46-4a7c-960d-9f68418da6b7
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-<meta name="hosting-provider" content="Netlify">
-<meta name="netlify-deploy" content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=34017ee1-cf46-4a7c-960d-9f68418da6b7">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Baby Dragon Defender</title>
 <style>
@@ -60,9 +55,32 @@
     font-size: 12px;
     text-shadow: 1px 1px 0 #000;
     pointer-events: none;
+    gap: 6px;
   }
   #hearts { display: flex; gap: 2px; }
   #waveDisplay { color: #ffd97a; font-weight: bold; }
+  #hudRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #pauseBtn {
+    pointer-events: auto;
+    display: none;
+    margin: 0;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    color: #fff8e8;
+    background: #3a2a5e;
+    border: 2px solid #4a2e6b;
+    border-radius: 4px;
+    cursor: pointer;
+    text-shadow: none;
+  }
+  #pauseBtn:active { background: #6b4a8a; }
   #waveBanner {
     position: absolute;
     top: 40%;
@@ -100,7 +118,27 @@
     margin: 0 0 8px;
     text-shadow: 2px 2px 0 #7a3a10;
   }
-  #overlay p { font-size: 13px; margin: 4px 0; line-height: 1.5; }
+  #overlay p, #pauseOverlay p { font-size: 13px; margin: 4px 0; line-height: 1.5; }
+  #pauseOverlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 10, 35, 0.88);
+    color: #fff8e8;
+    text-align: center;
+    padding: 20px;
+    z-index: 8;
+  }
+  #pauseOverlay.show { display: flex; }
+  #pauseOverlay h1 {
+    color: #ffd97a;
+    font-size: 22px;
+    margin: 0 0 8px;
+    text-shadow: 2px 2px 0 #000;
+  }
   button.game-btn {
     margin-top: 14px;
     padding: 10px 22px;
@@ -183,7 +221,10 @@
     <div id="hud">
       <div id="hearts"></div>
       <div id="waveDisplay">Wave 1</div>
-      <div id="scoreDisplay">Score: 0</div>
+      <div id="hudRight">
+        <div id="scoreDisplay">Score: 0</div>
+        <button type="button" id="pauseBtn" aria-label="Pause">Pause</button>
+      </div>
     </div>
     <div id="overlay">
       <h1>🐲 BABY DRAGON DEFENDER</h1>
@@ -193,6 +234,11 @@
       <button class="game-btn" id="startBtn">Start Game</button>
     </div>
     <div id="waveBanner"></div>
+    <div id="pauseOverlay">
+      <h1>Paused</h1>
+      <p>The nest will wait. Take your break.</p>
+      <button class="game-btn" id="resumeBtn">Resume</button>
+    </div>
   </div>
   <div id="controls">
     <div class="ctrl-group">
@@ -212,7 +258,7 @@
       </div>
     </div>
   </div>
-  <div id="hint">Arrows/A,D move · W/Space jump · F fire · E lava pool · Q lava wave (unlocks at Wave 5)</div>
+  <div id="hint">Arrows/A,D move · W/Space jump · F fire · E lava pool · Q lava wave (unlocks at Wave 5) · P/Esc pause</div>
 </div>
 
 <script>
@@ -226,6 +272,8 @@ const GROUND_Y = H - 30;
 // ---------- Game State ----------
 let keys = {};
 let gameRunning = false;
+let paused = false;
+let loopGen = 0;
 let score = 0;
 let hp = 3;
 let maxHp = 3;
@@ -508,6 +556,8 @@ function resetGame() {
   enemiesSpawned = 0;
   spawnInterval = spawnIntervalForWave(wave);
   frame = 0;
+  paused = false;
+  hidePauseOverlay();
   document.getElementById('waveBanner').classList.remove('show');
   showWaveBanner('WAVE 1', 'Get ready!', 90);
 }
@@ -815,16 +865,53 @@ function render() {
   }
 }
 
-function loop() {
-  if (gameRunning) {
+function loop(gen) {
+  if (gen !== loopGen) return;
+  if (!gameRunning) return;
+  if (!paused) {
     update();
+    if (gen !== loopGen || !gameRunning) return;
     render();
-    requestAnimationFrame(loop);
   }
+  requestAnimationFrame(() => loop(gen));
+}
+
+function showPauseOverlay() {
+  document.getElementById('pauseOverlay').classList.add('show');
+  document.getElementById('pauseBtn').textContent = 'Resume';
+  document.getElementById('pauseBtn').setAttribute('aria-label', 'Resume');
+}
+
+function hidePauseOverlay() {
+  document.getElementById('pauseOverlay').classList.remove('show');
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  document.getElementById('pauseBtn').setAttribute('aria-label', 'Pause');
+}
+
+function pauseGame() {
+  if (!gameRunning || paused) return;
+  paused = true;
+  keys = {};
+  showPauseOverlay();
+}
+
+function resumeGame() {
+  if (!gameRunning || !paused) return;
+  paused = false;
+  keys = {};
+  hidePauseOverlay();
+}
+
+function togglePause() {
+  if (paused) resumeGame();
+  else pauseGame();
 }
 
 function endGame() {
   gameRunning = false;
+  paused = false;
+  hidePauseOverlay();
+  document.getElementById('pauseBtn').style.display = 'none';
   const overlay = document.getElementById('overlay');
   overlay.style.display = 'flex';
   overlay.innerHTML = `
@@ -838,16 +925,36 @@ function endGame() {
 
 function startGame() {
   document.getElementById('overlay').style.display = 'none';
+  document.getElementById('pauseBtn').style.display = 'inline-block';
   resetGame();
   gameRunning = true;
   renderHearts();
-  loop();
+  const gen = ++loopGen;
+  requestAnimationFrame(() => loop(gen));
 }
 
 document.getElementById('startBtn').addEventListener('click', startGame);
+document.getElementById('pauseBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  togglePause();
+});
+document.getElementById('resumeBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  resumeGame();
+});
 
 // ---------- Input handling ----------
-window.addEventListener('keydown', e => { keys[e.key] = true; });
+window.addEventListener('keydown', e => {
+  if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+    if (gameRunning) {
+      e.preventDefault();
+      if (!e.repeat) togglePause();
+    }
+    return;
+  }
+  if (paused) return;
+  keys[e.key] = true;
+});
 window.addEventListener('keyup', e => { keys[e.key] = false; });
 
 function bindBtn(id, key) {
@@ -871,4 +978,3 @@ renderHearts();
 </script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="34017ee1-cf46-4a7c-960d-9f68418da6b7" data-app-host="app.netlify.com"></script>

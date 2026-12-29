@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mosttoolsz.dagger.hold": {
+      "loop": true,
+      "bones": {
+        "dagger": {
+          "rotation": [
+            "c.is_first_person ? (30 - v.attack_time * 80) : (90 - v.attack_time * 60)",
+            "c.is_first_person ? 50 : 0",
+            "c.is_first_person ? -15 : 0"
+          ],
+          "position": [
+            0,
+            "c.is_first_person ? 3 : 0",
+            "v.attack_time * 7"
+          ],
+          "scale": "c.is_first_person ? 0.45 : 0.55"
+        }
+      }
+    }
+  }
+}

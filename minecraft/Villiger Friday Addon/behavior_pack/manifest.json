@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Villiger Friday",
+    "description": "Villiger Friday",
+    "uuid": "2fc9f58a-6ea2-4407-b564-591fc3bcd66c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "description": "Villiger Friday trades",
+      "type": "data",
+      "uuid": "1d3dee91-de79-4851-b367-adfbc059ea46",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

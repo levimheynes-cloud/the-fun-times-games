@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mosttoolsz:ghostly_leggings",
+      "materials": {
+        "default": "entity_alphablend",
+        "enchanted": "entity_alphablend_glint"
+      },
+      "textures": {
+        "default": "textures/models/armor/ghostly_2",
+        "enchanted": "textures/misc/enchanted_actor_glint"
+      },
+      "geometry": {
+        "default": "geometry.mosttoolsz.detailed.leggings"
+      },
+      "scripts": {
+        "parent_setup": "v.leg_layer_visible = false;"
+      },
+      "render_controllers": ["controller.render.mosttoolsz.armor"]
+    }
+  }
+}

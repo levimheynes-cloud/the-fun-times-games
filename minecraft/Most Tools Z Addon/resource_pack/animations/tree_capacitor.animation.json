@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.mosttoolsz.chainsaw.hold": {
+      "loop": true,
+      "bones": {
+        "chainsaw": {
+          "rotation": [
+            "c.is_first_person ? (15 - v.attack_time * 25) : 12",
+            "c.is_first_person ? -40 : -48",
+            "0"
+          ],
+          "position": [
+            0,
+            1,
+            0
+          ],
+          "scale": "c.is_first_person ? 0.48 : 0.4"
+        }
+      }
+    }
+  }
+}

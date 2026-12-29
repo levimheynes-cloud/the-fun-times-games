@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:mini_boots",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.boots"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:mini_boots",
+      "minecraft:display_name": {
+        "value": "Mini Boots"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 0
+      },
+      "minecraft:tags": {
+        "tags": ["minecraft:is_armor"]
+      }
+    }
+  }
+}

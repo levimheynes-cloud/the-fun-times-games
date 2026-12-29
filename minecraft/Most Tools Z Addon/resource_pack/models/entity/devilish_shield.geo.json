@@ -1,0 +1,35 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mosttoolsz.devilish_shield",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 0.9, 0]
+      },
+      "bones": [
+        {
+          "name": "shield",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-6, 0, -0.5],
+              "size": [12, 22, 1],
+              "uv": {
+                "north": { "uv": [0, 0], "uv_size": [64, 64] },
+                "south": { "uv": [0, 0], "uv_size": [64, 64] },
+                "east": { "uv": [0, 0], "uv_size": [2, 64] },
+                "west": { "uv": [62, 0], "uv_size": [2, 64] },
+                "up": { "uv": [0, 0], "uv_size": [64, 2] },
+                "down": { "uv": [0, 62], "uv_size": [64, 2] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

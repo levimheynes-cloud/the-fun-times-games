@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mosttoolsz:ghostly_boots"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "III",
+      " D "
+    ],
+    "key": {
+      "D": { "item": "minecraft:white_dye" },
+      "I": { "item": "mosttoolsz:ominous_ingot" }
+    },
+    "unlock": [
+      { "item": "mosttoolsz:ominous_ingot" }
+    ],
+    "result": {
+      "item": "mosttoolsz:ghostly_boots"
+    }
+  }
+}

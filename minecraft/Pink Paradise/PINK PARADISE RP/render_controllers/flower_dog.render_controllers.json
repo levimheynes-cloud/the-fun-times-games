@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.pink_paradise.flower_dog": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "query.is_sitting || query.mark_variant == 1 ? Texture.puppy : Texture.default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mosttoolsz.mutated_mutt": {
+      "geometry": "Geometry.default",
+      "materials": [
+        { "*": "Material.default" },
+        { "headHot": "Material.glow" },
+        { "earHot": "Material.glow" },
+        { "bodyHot": "Material.glow" },
+        { "tail": "Material.glow" },
+        { "legFrontLeft": "Material.glow" },
+        { "legBackLeft": "Material.glow" }
+      ],
+      "textures": ["Texture.default"]
+    }
+  }
+}

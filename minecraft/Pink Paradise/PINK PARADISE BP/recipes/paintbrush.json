@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "pink_paradise:paintbrush"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "  d",
+      " s ",
+      "s  "
+    ],
+    "key": {
+      "d": {
+        "item": "minecraft:pink_dye"
+      },
+      "s": {
+        "item": "minecraft:stick"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:pink_dye"
+      }
+    ],
+    "result": {
+      "item": "pink_paradise:paintbrush"
+    }
+  }
+}

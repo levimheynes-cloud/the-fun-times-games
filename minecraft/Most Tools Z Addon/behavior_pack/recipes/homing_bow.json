@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mosttoolsz:homing_bow"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "   ",
+      " BI",
+      "   "
+    ],
+    "key": {
+      "B": { "item": "minecraft:bow" },
+      "I": { "item": "mosttoolsz:ominous_ingot" }
+    },
+    "unlock": [
+      { "item": "mosttoolsz:ominous_ingot" }
+    ],
+    "result": {
+      "item": "mosttoolsz:homing_bow"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mosttoolsz:ghostly_boots",
+      "materials": {
+        "default": "entity_alphablend",
+        "enchanted": "entity_alphablend_glint"
+      },
+      "textures": {
+        "default": "textures/models/armor/ghostly_1",
+        "enchanted": "textures/misc/enchanted_actor_glint"
+      },
+      "geometry": {
+        "default": "geometry.mosttoolsz.detailed.boots"
+      },
+      "scripts": {
+        "parent_setup": "v.boot_layer_visible = false;"
+      },
+      "render_controllers": ["controller.render.mosttoolsz.armor"]
+    }
+  }
+}

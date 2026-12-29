@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "mosttoolsz",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "mosttoolsz_ominous_ore": {
+      "textures": "textures/blocks/ominous_ore"
+    }
+  }
+}

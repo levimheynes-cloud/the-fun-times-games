@@ -1,0 +1,22 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mosttoolsz:boxer_helmet"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "XXX",
+      "X X"
+    ],
+    "key": {
+      "X": { "item": "mosttoolsz:ominous_ingot" }
+    },
+    "unlock": [
+      { "item": "mosttoolsz:ominous_ingot" }
+    ],
+    "result": {
+      "item": "mosttoolsz:boxer_helmet"
+    }
+  }
+}

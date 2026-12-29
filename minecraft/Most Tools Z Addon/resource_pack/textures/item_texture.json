@@ -1,0 +1,100 @@
+{
+  "texture_data": {
+    "mosttoolsz:speedster_helmet": {
+      "textures": "textures/items/speedster_helmet"
+    },
+    "mosttoolsz:speedster_chestplate": {
+      "textures": "textures/items/speedster_chestplate"
+    },
+    "mosttoolsz:speedster_leggings": {
+      "textures": "textures/items/speedster_leggings"
+    },
+    "mosttoolsz:speedster_boots": {
+      "textures": "textures/items/speedster_boots"
+    },
+    "mosttoolsz:lightning_sword": {
+      "textures": "textures/items/lightning_sword"
+    },
+    "mosttoolsz:thunder_dasher": {
+      "textures": "textures/items/thunder_dasher"
+    },
+    "mosttoolsz:wooden_wrath": {
+      "textures": "textures/items/wooden_wrath"
+    },
+    "mosttoolsz:tree_capacitor": {
+      "textures": "textures/items/tree_capacitor"
+    },
+    "mosttoolsz:mutated_mutt_spawn_egg": {
+      "textures": "textures/items/mutated_mutt_spawn_egg"
+    },
+    "mosttoolsz:lifeleech_dagger": {
+      "textures": "textures/items/lifeleech_dagger"
+    },
+    "mosttoolsz:ominous_ingot": {
+      "textures": "textures/items/ominous_ingot"
+    },
+    "mosttoolsz:blaze_helmet": {
+      "textures": "textures/items/blaze_helmet"
+    },
+    "mosttoolsz:blaze_chestplate": {
+      "textures": "textures/items/blaze_chestplate"
+    },
+    "mosttoolsz:blaze_leggings": {
+      "textures": "textures/items/blaze_leggings"
+    },
+    "mosttoolsz:blaze_boots": {
+      "textures": "textures/items/blaze_boots"
+    },
+    "mosttoolsz:homing_bow": {
+      "textures": "textures/items/homing_bow"
+    },
+    "mosttoolsz:companion_whistle": {
+      "textures": "textures/items/companion_whistle"
+    },
+    "mosttoolsz:friend_axe": {
+      "textures": "textures/items/friend_axe"
+    },
+    "mosttoolsz:energy_gun": {
+      "textures": "textures/items/energy_gun"
+    },
+    "mosttoolsz:ghostly_helmet": {
+      "textures": "textures/items/ghostly_helmet"
+    },
+    "mosttoolsz:ghostly_chestplate": {
+      "textures": "textures/items/ghostly_chestplate"
+    },
+    "mosttoolsz:ghostly_leggings": {
+      "textures": "textures/items/ghostly_leggings"
+    },
+    "mosttoolsz:ghostly_boots": {
+      "textures": "textures/items/ghostly_boots"
+    },
+    "mosttoolsz:boxer_helmet": {
+      "textures": "textures/items/boxer_helmet"
+    },
+    "mosttoolsz:emerald_sword": {
+      "textures": "textures/items/emerald_sword"
+    },
+    "mosttoolsz:rubber_fists": {
+      "textures": "textures/items/rubber_fists"
+    },
+    "mosttoolsz:mini_boots": {
+      "textures": "textures/items/mini_boots"
+    },
+    "mosttoolsz:healer_helmet": {
+      "textures": "textures/items/healer_helmet"
+    },
+    "mosttoolsz:healer_chestplate": {
+      "textures": "textures/items/healer_chestplate"
+    },
+    "mosttoolsz:healer_leggings": {
+      "textures": "textures/items/healer_leggings"
+    },
+    "mosttoolsz:healer_boots": {
+      "textures": "textures/items/healer_boots"
+    },
+    "mosttoolsz:devilish_shield": {
+      "textures": "textures/items/devilish_shield"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Auto OVER-Enhancement",
+    "description": "CHEEEEESE PLEEAAASE",
+    "uuid": "8f3c2a91-6d14-4e7b-9c55-2b1a0e6d4f18",
+    "version": [1, 4, 1],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    {
+      "description": "Auto OVER-Enhancement",
+      "type": "data",
+      "uuid": "1c9e7b42-5a83-4d6f-8e21-7f0c3b9a2d64",
+      "version": [1, 4, 1]
+    },
+    {
+      "description": "Auto OVER-Enhancement",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "6a4d8e15-2f70-4c9b-a1d3-5e8b7c0f4a29",
+      "entry": "scripts/main.js",
+      "version": [1, 4, 1]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.4.0"
+    }
+  ]
+}

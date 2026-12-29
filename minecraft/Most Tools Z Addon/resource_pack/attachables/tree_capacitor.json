@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "mosttoolsz:tree_capacitor",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/models/tree_capacitor",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.mosttoolsz.tree_capacitor"
+      },
+      "animations": {
+        "hold": "animation.mosttoolsz.chainsaw.hold"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.attack_time = c.owning_entity->v.attack_time;"
+        ],
+        "animate": ["hold"]
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}

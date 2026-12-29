@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Most Tools Z",
+    "description": "no school lolz",
+    "uuid": "a6ea732a-ad9b-42c1-ac5c-09d8d11a6aa4",
+    "version": [1, 48, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    {
+      "description": "Most Tools Z resources",
+      "type": "resources",
+      "uuid": "c2daa552-30a4-4df2-b699-4bdc19dbb367",
+      "version": [1, 48, 0]
+    }
+  ]
+}

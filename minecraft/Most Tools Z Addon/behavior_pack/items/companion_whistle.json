@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:companion_whistle",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:companion_whistle",
+      "minecraft:display_name": {
+        "value": "Companion Whistle"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 1
+    }
+  }
+}

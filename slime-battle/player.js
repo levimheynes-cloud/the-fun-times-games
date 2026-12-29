@@ -307,6 +307,12 @@
       setExpression(player, "determined");
       player.position.y = (Math.sin(time * 11) * 0.5 + 0.5) * 0.05;
       aimPose(player, { leftLegX: stride * 0.7, rightLegX: -stride * 0.7, leftArmX: -stride * 0.5, rightArmX: -1.15 + stride * 0.15, bodyX: 0.16, headY: 0, swordZ: 0.2 });
+    } else if (pose === "feed") {
+      setExpression(player, "relieved");
+      aimPose(player, { rightArmX: -1.35, leftArmX: -0.9, leftLegX: 0.08, rightLegX: -0.08, bodyX: 0.12, headY: -0.25, swordZ: 0.7 });
+    } else if (pose === "swing") {
+      setExpression(player, "determined");
+      aimPose(player, { rightArmX: -2.35, leftArmX: -0.35, leftLegX: 0.28, rightLegX: -0.22, bodyX: 0.22, headY: -0.08, swordZ: -0.55 });
     } else if (pose === "punch") {
       setExpression(player, punch > 0 ? "determined" : "hurt");
       aimPose(player, {
@@ -335,5 +341,31 @@
     animateFace(player, time);
   }
 
-  window.SlimeBattlePlayer = { createPlayer, updatePlayer, posePlayer, setExpression };
+  function giveBow(player) {
+    player.userData.sword.visible = false;
+    if (!player.userData.bow) {
+      const bow = new THREE.Group();
+      const wood = new THREE.Mesh(
+        new THREE.TorusGeometry(0.28, 0.022, 8, 20, Math.PI * 1.15),
+        mat(0x8a5428, 0.48)
+      );
+      wood.rotation.z = Math.PI * 0.42;
+      wood.castShadow = true;
+      const string = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.52, 6), mat(0xf4ead2, 0.35));
+      string.position.x = -0.11;
+      bow.add(wood, string);
+      bow.position.set(0.02, -0.36, 0.06);
+      bow.rotation.y = 0.25;
+      player.userData.rightArm.add(bow);
+      player.userData.bow = bow;
+    }
+    player.userData.bow.visible = true;
+  }
+
+  function storeBow(player) {
+    if (player.userData.bow) player.userData.bow.visible = false;
+    if (player.userData.sword) player.userData.sword.visible = true;
+  }
+
+  window.SlimeBattlePlayer = { createPlayer, updatePlayer, posePlayer, setExpression, giveBow, storeBow };
 })();

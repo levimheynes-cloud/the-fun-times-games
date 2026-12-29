@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "mosttoolsz:ominous_ingot",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "mosttoolsz:ominous_ingot",
+      "minecraft:display_name": {
+        "value": "Ominous Ingot"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

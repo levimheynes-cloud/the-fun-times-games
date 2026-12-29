@@ -45,7 +45,8 @@
       cloud,
       blueBubble,
       punchAt: 0,
-      health: 1
+      health: 1,
+      heard: {}
     };
   }
 
@@ -67,6 +68,12 @@
     return Math.max(0, Math.min(1, v));
   }
 
+  function hear(cut, key, play) {
+    if (cut.heard[key] || !SlimeBattleSound.running()) return;
+    cut.heard[key] = true;
+    play();
+  }
+
   function update(cut, actors, time) {
     if (!cut.started) cut.started = time;
     const t = time - cut.started;
@@ -84,6 +91,7 @@
     if (t < 0.8) {
       SlimeBattleBubble.alertBubble(bubble);
       SlimeBattleSound.playShock();
+      hear(cut, "shockHop", () => SlimeBattleSound.playHop());
       SlimeBattleSlime.setMood(slime, "shock");
       slime.position.set(-0.85, 0.7 + Math.sin(t * 22) * 0.04, 0.45);
       slime.rotation.y = 0.35;
@@ -94,6 +102,7 @@
     } else if (t < 1.8) {
       SlimeBattleBubble.hideBubble(bubble);
       setHealth(cut, 1);
+      hear(cut, "growl", () => SlimeBattleSound.playGrowl());
       SlimeBattleSlime.setMood(slime, "angry");
       slime.position.set(-0.9, slime.position.y, 0.4);
       slime.rotation.y = 0.4 + Math.sin(time * 8) * 0.08;
@@ -101,6 +110,7 @@
       player.rotation.y = -0.45;
       SlimeBattlePlayer.posePlayer(player, "draw", time);
     } else if (t < 2.7) {
+      hear(cut, "draw", () => SlimeBattleSound.playDraw());
       cut.bang.visible = true;
       cut.bang.position.set(player.position.x, 1.85, player.position.z);
       cut.bang.scale.setScalar(1 + Math.sin(time * 10) * 0.08);
@@ -111,6 +121,8 @@
       SlimeBattlePlayer.posePlayer(player, "draw", time);
       SlimeBattleSlime.setMood(slime, "angry");
     } else if (t < 3.6) {
+      hear(cut, "charge", () => SlimeBattleSound.playCharge());
+      SlimeBattleSound.playStep();
       const u = (t - 2.7) / 0.9;
       player.position.x = lerp(player.position.x, 0.45, 0.12);
       player.position.z = lerp(player.position.z, 0.8, 0.12);
@@ -144,6 +156,8 @@
       }
     } else if (t < 9.2) {
       hideHealth();
+      hear(cut, "fall", () => SlimeBattleSound.playFall());
+      if (t > 7.1) hear(cut, "chomp", () => SlimeBattleSound.playChomp());
       const fall = clamp01((t - 6.4) / 0.45);
       player.position.set(0.55, 0.18 * fall, 0.9);
       player.rotation.y = -0.4;
@@ -157,6 +171,7 @@
       SlimeBattleSlime.setMood(slime, "eat");
       SlimeBattleSlime.updateSlime(slime, time, 0.2);
     } else if (t < 10.6) {
+      hear(cut, "leap", () => SlimeBattleSound.playLeap());
       const u = (t - 9.2) / 1.4;
       cut.blue.visible = true;
       cut.blue.position.set(lerp(-4.2, 0.1, u), 0.55 + Math.sin(u * Math.PI) * 1.6, lerp(0.2, 0.4, u));
@@ -169,6 +184,7 @@
       SlimeBattleSlime.setMood(slime, u > 0.7 ? "shock" : "eat");
       slime.rotation.x = 0.12;
     } else if (t < 12.0) {
+      hear(cut, "crash", () => SlimeBattleSound.playCrash());
       const u = (t - 10.6) / 1.4;
       slime.position.set(lerp(0.05, 4.6, u), 0.8 + Math.sin(u * Math.PI) * 1.8, lerp(0.35, -1.2, u));
       cut.blue.position.set(lerp(0.1, 5.1, u), 0.8 + Math.sin(u * Math.PI) * 1.5, lerp(0.4, -0.8, u));
@@ -185,12 +201,17 @@
         cut.blue.visible = false;
       }
     } else if (t < 13.4) {
+      hear(cut, "rise", () => SlimeBattleSound.playHappy());
       const rise = clamp01((t - 12.0) / 0.5);
       player.rotation.x = lerp(-Math.PI / 2, 0, rise);
       player.position.set(0.15, 0.18 * (1 - rise), 1.15);
       player.rotation.y = 0.55;
       SlimeBattlePlayer.posePlayer(player, "look", time);
     } else if (t < 14.6) {
+      hear(cut, "return", () => {
+        SlimeBattleSound.playLeap();
+        SlimeBattleSound.playHappy();
+      });
       const u = (t - 13.4) / 1.2;
       cut.blue.visible = true;
       cut.blue.rotation.z = 0;
@@ -202,6 +223,7 @@
       SlimeBattlePlayer.posePlayer(player, "look", time);
       SlimeBattlePlayer.setExpression(player, "shock");
     } else if (t < 16.4) {
+      if (Math.abs(Math.sin(time * 6)) > 0.92) SlimeBattleSound.playHop();
       const u = (t - 14.6) / 1.8;
       cut.blue.position.set(lerp(2.2, 0.85, u), 0.55 + Math.abs(Math.sin(time * 6)) * 0.12, lerp(0.3, 1.05, u));
       cut.blue.rotation.y = -0.4;
@@ -211,6 +233,10 @@
       SlimeBattlePlayer.posePlayer(player, "look", time);
       SlimeBattlePlayer.setExpression(player, "relieved");
     } else {
+      hear(cut, "heart", () => {
+        SlimeBattleSound.playHeart();
+        SlimeBattleSound.playBubble();
+      });
       cut.blue.position.set(0.85, 0.55 + Math.sin(time * 3) * 0.03, 1.15);
       cut.blue.rotation.y = 0.25;
       SlimeBattleSlime.updateSlime(cut.blue, time, 0.15);

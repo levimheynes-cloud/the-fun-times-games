@@ -1,0 +1,32 @@
+Most Tools Z for Minecraft Bedrock
+
+This addon adds Lightning armour, the Lightning Sword, and the Lifeleech Dagger. It does not change the One Block world.
+
+How to play
+1. Double-click Most Tools Z BP.mcpack and Most Tools Z RP.mcpack so Bedrock imports them.
+2. Create or edit a world. Activate both Most Tools Z packs.
+3. If the world asks for Beta APIs, turn that on. The hit effects use a script.
+4. Switch to Creative. In the Equipment tab, take the Speedster armour, Healer armour, Blaze armour, Lightning Sword, Thunder Dasher, Wooden Wrath, Lifeleech Dagger, and Homing Bow.
+
+Or, with cheats on:
+
+/give @s mosttoolsz:speedster_helmet
+/give @s mosttoolsz:speedster_chestplate
+/give @s mosttoolsz:speedster_leggings
+/give @s mosttoolsz:speedster_boots
+/give @s mosttoolsz:healer_helmet
+/give @s mosttoolsz:healer_chestplate
+/give @s mosttoolsz:healer_leggings
+/give @s mosttoolsz:healer_boots
+/give @s mosttoolsz:lightning_sword
+/give @s mosttoolsz:thunder_dasher
+/give @s mosttoolsz:wooden_wrath
+/give @s mosttoolsz:lifeleech_dagger
+
+Speedster armour is red and yellow lightning, the same shape as normal armour. Helmet 4, chestplate 10, leggings 8, boots 4. The chestplate sheds small lightning sparks. Getting hit in the boots makes you 60 percent faster for 3 seconds. A blocked hit still counts. There are no speed particles.
+
+Healer armour is white, with a green cross on the chest. Green crosses rise off that chestplate. Helmet 4, chestplate 10, leggings 8, boots 4. Wearing the chestplate makes natural healing half again as fast: one health every 2.7 seconds instead of every 4. Healing keeps going while as many as three hunger icons are empty. It stops when a fourth icon is empty.
+
+The Tree Capacitor looks like an orange chainsaw. Mining a wood block takes 2 seconds. That breaks the whole connected tree, drops the wood, and the leaves either disappear or drop a sapling. The Mutated Mutt spawns in the Nether. It chases at the same speed as an angry dog, bites for 4 damage, and sets you on fire for 3 seconds. It has 60 health, one and a half times a tamed dog. Killing it has a 50 percent chance to drop one Ominous Ore. The spawn egg is in the nature menu. Ominous Ore generates in deepslate the same way diamonds do, from the bottom of the world up through the deepslate layer. Some veins are buried in solid deepslate, so you find them while mining, and some show on cave walls. It glows light blue. Mining it drops one Ominous Ingot. Craft the Speedster pieces with those ingots and a lightning rod. Craft the Healer pieces the same way, using cooked pork instead of the lightning rod. Craft the Blaze pieces the same way, using a blaze rod instead. The Homing Bow is a bow in the center of the table with one Ominous Ingot to its right. The Companion Whistle is sticks down the middle with Ominous Ingots in the top corners. The Friend Axe is an axe in the center, pink dye above it, and one Ominous Ingot to its right. Hold aim on the Energy Gun or Homing Bow and the normal crosshair stays in the middle of the screen. The shot travels that way. Release the Energy Gun to fire a cyan energy bolt. It does not use arrows from your inventory. The Emerald Sword is an iron sword shape: two emeralds down the middle, a stick at the bottom, and an Ominous Ingot from Ominous Ore in each top corner. A hit deals 6 damage and freezes that enemy for 3 seconds. The freeze can happen again after 7 seconds. The Rubber Fists are eight leather around one Ominous Ingot. A hit deals 3 extra damage and sends that enemy flying about 5 blocks backward. Mini Boots have no armour. A baby mob that hits you dies, and so does a silverfish. The Boxer Helmet is the leather helmet shape, five Ominous Ingots from Ominous Ore. It gives 4 armour. With it on and empty hands, a punch deals 6 damage. Ghostly armour uses the Speedster patterns with white dye instead of the lightning rod. Helmet 4, chestplate 8, leggings 7, boots 4. Crouch in the Ghostly leggings and mobs lose you, even ones already chasing or standing next to you, until you stand up.
+
+The Thunder Dasher is a dark netherite sword with a lightning bolt on the blade. A hit deals 8 damage. While holding it, press jump twice within one second to dash 10 blocks forward. A wall stops the dash. Mobs you pass through are thrown about 20 blocks into the air. Craft it with a netherite sword in the middle and an Ominous Ingot above and below that sword. The Lightning Sword deals no swing damage. Hitting a mob calls lightning that deals 15 damage. Wooden Wrath is an enchanted wooden sword. It has the same damage and durability as a wooden sword, and every sword enchantment at twice the usual top level: Sharpness X, Smite X, Bane of Arthropods X, Knockback IV, Fire Aspect IV, Looting VI, Unbreaking VI, and Mending II. Those effects stack. After a hit, the sword rests for 10 seconds. Craft it by filling the crafting table with Ominous Ore. The Lifeleech Dagger deals 5 damage, heals you one heart when you are hurt, and sends a heart from the mob to you.

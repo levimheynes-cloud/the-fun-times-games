@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "X-Ray",
+    "description": "I LIKE CHEZZZ",
+    "uuid": "7c2a91e4-5b18-4d60-9f33-1a8e6c40d2b7",
+    "version": [
+      1,
+      0,
+      20
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "description": "X-Ray resources",
+      "type": "resources",
+      "uuid": "d4e80b16-2f7a-4c59-8a11-6b3d9e25c084",
+      "version": [
+        1,
+        0,
+        20
+      ]
+    }
+  ]
+}

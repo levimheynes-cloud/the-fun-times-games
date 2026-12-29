@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "mosttoolsz:wooden_wrath"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      "OOO",
+      "OOO",
+      "OOO"
+    ],
+    "key": {
+      "O": { "item": "mosttoolsz:ominous_ore" }
+    },
+    "unlock": [
+      { "item": "mosttoolsz:ominous_ore" }
+    ],
+    "result": {
+      "item": "mosttoolsz:wooden_wrath"
+    }
+  }
+}

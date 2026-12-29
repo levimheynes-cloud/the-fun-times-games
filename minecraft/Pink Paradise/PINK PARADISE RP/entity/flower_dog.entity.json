@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "pink_paradise:flower_dog",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/flower_dog/flower_dog",
+        "puppy": "textures/entity/flower_dog/flower_dog_puppy"
+      },
+      "geometry": {
+        "default": "geometry.pink_paradise.flower_dog"
+      },
+      "animations": {
+        "look": "animation.pink_paradise.flower_dog.look",
+        "walk": "animation.pink_paradise.flower_dog.walk",
+        "tail": "animation.pink_paradise.flower_dog.tail",
+        "sit": "animation.pink_paradise.flower_dog.sit",
+        "puppy_eyes": "animation.pink_paradise.flower_dog.puppy_eyes"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "look": "!query.is_sitting && query.mark_variant != 1"
+          },
+          "tail",
+          {
+            "walk": "query.modified_move_speed * (!query.is_sitting && query.mark_variant != 1)"
+          },
+          {
+            "sit": "query.is_sitting || query.mark_variant == 1"
+          },
+          {
+            "puppy_eyes": "query.is_sitting || query.mark_variant == 1"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.pink_paradise.flower_dog"
+      ],
+      "spawn_egg": {
+        "base_color": "#FF6EB4",
+        "overlay_color": "#FFE14A"
+      }
+    }
+  }
+}
